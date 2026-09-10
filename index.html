@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  
+  <!-- Primary Meta Tags -->
+  <title>Prakash Kumar Singh — Generative AI Developer & ML Engineer | Portfolio</title>
+  <meta name="title" content="Prakash Kumar Singh — Generative AI Developer & ML Engineer | Portfolio" />
+  <meta name="description" content="Portfolio of Prakash Kumar Singh, Generative AI Developer & ML Engineer specializing in Large Language Models (LLMs), RAG systems, Prompt Engineering, LangChain, and Python Backend Development." />
+  <meta name="keywords" content="Prakash Kumar Singh, Generative AI Developer, LLM, RAG, Prompt Engineering, LangChain, OpenAI API, Python, Scikit-Learn, SQL, Machine Learning, AI Medical Chatbot, AI Echo Lens, Bhilai" />
+  <meta name="author" content="Prakash Kumar Singh" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Reading Progress Bar -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       NAVIGATION BAR
+       ========================================================================= -->
+  <header class="nav-header">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand" aria-label="Prakash Kumar Singh Home">
+        <span class="brand-badge">PKS</span>
+        <span class="brand-name">PRAKASH KUMAR SINGH</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#playground" class="nav-link">AI Playground</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Resume Trigger -->
+        <button type="button" class="btn btn-secondary btn-sm open-resume-btn" id="navResumeBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          Resume
+        </button>
+
+        <!-- Theme Toggle -->
+        <button type="button" class="btn-icon" id="themeToggle" title="Toggle Light/Dark Theme (or press 'T')" aria-label="Toggle Theme">
+          <span id="themeIcon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Mobile Hamburger -->
+        <button type="button" class="hamburger" id="hamburger" aria-label="Open Navigation Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#playground" class="mobile-nav-link">AI Playground</a>
+    <a href="#skills" class="mobile-nav-link">Skills</a>
+    <a href="#projects" class="mobile-nav-link">Projects</a>
+    <a href="#experience" class="mobile-nav-link">Experience</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <div style="padding-top: 10px;">
+      <button type="button" class="btn btn-primary btn-sm open-resume-btn" style="width: 100%;">View Full Resume</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- =========================================================================
+         HERO SECTION
+         ========================================================================= -->
+    <section id="hero" class="hero-section">
+      <!-- Kinetic Vector Graph Canvas -->
+      <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content reveal">
+            <div class="hero-status-pill">
+              <span class="pulse-indicator"></span>
+              <span>AVAILABLE FOR GENAI & ML ROLES · B.TECH (AI & ML) 2027</span>
+            </div>
+
+            <h1 class="hero-title">
+              Prakash Kumar Singh
+            </h1>
+
+            <div class="hero-role-wrapper">
+              <span>Specializing in:</span>
+              <span class="role-typing" id="roleTyping">Generative AI Developer</span>
+              <span class="typing-cursor">|</span>
+            </div>
+
+            <p class="hero-bio">
+              B.Tech Computer Science & Engineering (AI & ML) student at Shri Shankaracharya Technical Campus, Bhilai (Expected 2027). Skilled in building Large Language Model (LLM) solutions, Retrieval-Augmented Generation (RAG) pipelines, LangChain, prompt engineering, Scikit-Learn predictive modeling, and robust Python/SQL backend services.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary btn-lg" id="heroProjectsBtn">
+                Explore Projects
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#playground" class="btn btn-secondary btn-lg" id="heroPlaygroundBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                AI Playground
+              </a>
+            </div>
+
+            <div class="hero-quick-meta">
+              <div class="quick-meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Bhilai, Chhattisgarh, India · Remote / Hybrid</span>
+              </div>
+              <div class="quick-meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                <span>Python · LangChain · RAG · OpenAI API · Scikit-Learn · SQL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architecture & Terminal Card -->
+          <div class="hero-card reveal reveal-delay-2" aria-label="Simulated Production GenAI Pipeline">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+              </div>
+              <span class="terminal-title">pks-ai-stack // v2.6.0</span>
+            </div>
+            <div class="terminal-body">
+              <div class="code-line">
+                <span class="code-prompt">$</span>
+                <span class="code-key">genai_framework:</span>
+                <span class="code-val">LangChain + OpenAI API + Hugging Face</span>
+              </div>
+              <div class="code-line">
+                <span class="code-prompt">$</span>
+                <span class="code-key">vector_store:</span>
+                <span class="code-val">ChromaDB / FAISS (Semantic Embeddings)</span>
+              </div>
+              <div class="code-line">
+                <span class="code-prompt">$</span>
+                <span class="code-key">rag_pipeline:</span>
+                <span class="code-val"><span class="code-highlight">Grounded & Hallucination-Resistant</span></span>
+              </div>
+              <div class="code-line">
+                <span class="code-prompt">$</span>
+                <span class="code-key">backend_services:</span>
+                <span class="code-val">Python REST APIs + SQL / PostgreSQL + Firebase</span>
+              </div>
+
+              <div class="terminal-pipeline">
+                <div class="pipeline-title">RAG Retrieval & Inference Workflow</div>
+                <div class="pipeline-steps">
+                  <div class="pipeline-step">
+                    01. INGEST
+                    <span>Chunk & Vectorize</span>
+                  </div>
+                  <div class="pipeline-step">
+                    02. RETRIEVE
+                    <span>FAISS / ChromaDB</span>
+                  </div>
+                  <div class="pipeline-step">
+                    03. GENERATE
+                    <span>Context-Aware LLM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         STATS COUNTER STRIP
+         ========================================================================= -->
+    <section class="stats-strip" aria-label="Quantifiable Achievements">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item reveal">
+            <div class="stat-number" data-target="94" data-suffix="%">0%</div>
+            <div class="stat-label">Model Precision (Fraud Predictor)</div>
+            <div class="stat-sub">200k+ Transactions Analyzed</div>
+          </div>
+          <div class="stat-item reveal reveal-delay-1">
+            <div class="stat-number" data-target="20" data-suffix="%">0%</div>
+            <div class="stat-label">Latency Reduction (AI Echo Lens)</div>
+            <div class="stat-sub">Optimized Multi-Model API Calls</div>
+          </div>
+          <div class="stat-item reveal reveal-delay-2">
+            <div class="stat-number" data-target="15" data-suffix="%">0%</div>
+            <div class="stat-label">False-Positive Reduction</div>
+            <div class="stat-sub">Rigorous EDA & Data Cleaning</div>
+          </div>
+          <div class="stat-item reveal reveal-delay-3">
+            <div class="stat-number" data-target="4" data-suffix="+">0</div>
+            <div class="stat-label">Simulations & Certifications</div>
+            <div class="stat-sub">Tata, Deloitte, Infosys & GenAI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         ABOUT SECTION
+         ========================================================================= -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-pretitle">
+            <span class="badge-dot"></span>
+            <span>01 // PROFESSIONAL SUMMARY</span>
+          </div>
+          <h2 class="section-title">Generative AI & Machine Learning Developer</h2>
+          <p class="section-desc">
+            B.Tech Computer Science & Engineering (AI & ML) student (graduating 2027) with hands-on experience building GenAI solutions, RAG pipelines, predictive models, and full-stack data applications.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I am a B.Tech Computer Science & Engineering (AI & ML) student (Expected 2027) at Shri Shankaracharya Technical Campus, Bhilai. I specialize in building and integrating Large Language Model (LLM) solutions using LangChain, OpenAI APIs, and Retrieval-Augmented Generation (RAG) pipelines, with working knowledge of prompt engineering strategies to optimize model outputs.
+            </p>
+            <p>
+              My hands-on experience spans the entire data lifecycle — exploratory data analysis, ETL-style data preparation, machine learning model building (Scikit-Learn), and evaluation. I am comfortable designing REST APIs, writing backend logic, integrating SQL databases (MySQL, PostgreSQL) and Google Firebase, and building full-stack applications.
+            </p>
+            <p>
+              Seeking a <strong>Generative AI / Machine Learning Developer</strong> role to build, integrate, and deploy intelligent, production-ready AI systems.
+            </p>
+
+            <div class="about-principles">
+              <div class="principle-box">
+                <h4>Context-Aware RAG</h4>
+                <p>Grounding LLM responses in trusted knowledge bases using vector similarity search to minimize hallucinations.</p>
+              </div>
+              <div class="principle-box">
+                <h4>Data-Driven Engineering</h4>
+                <p>Handling class imbalance, feature engineering, and optimizing precision/recall in production ML pipelines.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="focus-cards reveal reveal-delay-2">
+            <div class="focus-card">
+              <div class="focus-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="focus-details">
+                <h4>Generative AI & LLM Pipelines</h4>
+                <p>Retrieval-Augmented Generation (RAG), LangChain orchestration, OpenAI API integration, FAISS/ChromaDB vector search, and structured prompt engineering.</p>
+              </div>
+            </div>
+
+            <div class="focus-card">
+              <div class="focus-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <div class="focus-details">
+                <h4>Machine Learning & Analytics</h4>
+                <p>Scikit-Learn classification & regression, Exploratory Data Analysis (Pandas, NumPy), feature engineering, and model evaluation (precision, recall, confusion matrix).</p>
+              </div>
+            </div>
+
+            <div class="focus-card">
+              <div class="focus-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
+              </div>
+              <div class="focus-details">
+                <h4>APIs, Backend & Databases</h4>
+                <p>REST API design & integration, JSON data handling, backend integration with AI models, SQL (MySQL, PostgreSQL), and Google Firebase.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         INTERACTIVE AI PLAYGROUND (Live In-Browser Demonstrators)
+         ========================================================================= -->
+    <section id="playground" class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-pretitle">
+            <span class="badge-dot"></span>
+            <span>02 // LIVE IN-BROWSER DEMONSTRATIONS</span>
+          </div>
+          <h2 class="section-title">Interactive AI & ML Playground</h2>
+          <p class="section-desc">
+            Test live engineering tools running directly in the browser — from BPE tokenization & API cost estimation to Credit Card Fraud anomaly detection, Clinical RAG guardrails, and AI Echo Lens multi-model benchmarking.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="playground-wrapper reveal">
+          <!-- Playground Tabs Header -->
+          <div class="playground-tabs" role="tablist">
+            <button type="button" class="playground-tab active" data-target="tabTokenizer" role="tab" id="tab1Btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+              01. Real-Time Tokenizer & Latency
+            </button>
+            <button type="button" class="playground-tab" data-target="tabCreditRisk" role="tab" id="tab2Btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              02. Fraud Anomaly & Risk Predictor
+            </button>
+            <button type="button" class="playground-tab" data-target="tabRAGGuard" role="tab" id="tab3Btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              03. Medical Chatbot RAG Guardrail
+            </button>
+            <button type="button" class="playground-tab" data-target="tabEchoLens" role="tab" id="tab4Btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              04. AI Echo Lens Model Benchmark
+            </button>
+          </div>
+
+          <!-- TAB 1: Tokenizer & Cost Estimator -->
+          <div class="playground-tab-content active" id="tabTokenizer" role="tabpanel">
+            <div class="tokenizer-grid">
+              <div class="playground-input-group">
+                <label for="tokenInput">Input Prompt / Text Payload</label>
+                <textarea id="tokenInput" class="tokenizer-textarea" placeholder="Type or paste text here to see real-time BPE token count, character density, and inference latency...">System: You are an AI Medical Assistant powered by LangChain and RAG.
+Context: Provide evidence-grounded responses using verified clinical documentation.
+User: What are the primary risk indicators for cardiovascular complications?</textarea>
+                <div class="tokenizer-presets">
+                  <span style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">PRESETS:</span>
+                  <button type="button" class="preset-btn" data-preset="rag">Medical RAG Ingest</button>
+                  <button type="button" class="preset-btn" data-preset="cot">Fraud Anomaly Feature Vector</button>
+                  <button type="button" class="preset-btn" data-preset="guardrail">Emergency Guardrail Intercept</button>
+                </div>
+              </div>
+
+              <div class="metrics-panel">
+                <div class="metric-row">
+                  <span class="metric-name">Estimated Tokens</span>
+                  <span class="metric-val" id="tokenCount">46</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-name">Total Characters</span>
+                  <span class="metric-val" id="charCount">189</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-name">Total Words</span>
+                  <span class="metric-val" id="wordCount">26</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-name">Compression Density</span>
+                  <span class="metric-val" id="compressionRatio">4.11 chars/tok</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-name">Estimated OpenAI API Cost (Input)</span>
+                  <span class="metric-val" id="estCost">$0.000115</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-name">Inference Latency (Optimized Backend)</span>
+                  <span class="metric-val" id="estLatency">22 ms</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Fraud Anomaly & Credit Risk Predictor -->
+          <div class="playground-tab-content" id="tabCreditRisk" role="tabpanel">
+            <div class="risk-grid">
+              <div class="risk-controls">
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span>Transaction Amount (or Loan Amount)</span>
+                    <span class="slider-val" id="loanVal">$2,400</span>
+                  </div>
+                  <input type="range" min="10" max="25000" step="50" value="2400" class="range-input" id="loanSlider" />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span>Transaction Velocity / Inquiries (Last 24h)</span>
+                    <span class="slider-val" id="dtiVal">2</span>
+                  </div>
+                  <input type="range" min="1" max="20" step="1" value="2" class="range-input" id="dtiSlider" />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span>User Historical Trust Score (0 - 900)</span>
+                    <span class="slider-val" id="cibilVal">760</span>
+                  </div>
+                  <input type="range" min="300" max="900" step="5" value="760" class="range-input" id="cibilSlider" />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span>Account Balance / Monthly Income</span>
+                    <span class="slider-val" id="incomeVal">$8,500</span>
+                  </div>
+                  <input type="range" min="500" max="50000" step="500" value="8500" class="range-input" id="incomeSlider" />
+                </div>
+              </div>
+
+              <div class="risk-result-card">
+                <div class="risk-score-circle">
+                  <div class="risk-score-num" id="riskScoreNum">12</div>
+                  <div class="risk-score-label">Anomaly Score</div>
+                </div>
+                <div class="risk-badge" id="riskTierBadge">LEGITIMATE // LOW RISK</div>
+                <p class="risk-explanation" id="riskExplanation">
+                  Normal transaction behavior with 94% precision confidence. Anomaly vector is well below decision boundary threshold. No fraud flags triggered.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Clinical RAG Guardrail Matcher -->
+          <div class="playground-tab-content" id="tabRAGGuard" role="tabpanel">
+            <div class="rag-guard-grid">
+              <div class="playground-input-group">
+                <label for="ragQueryInput">Simulate Patient Query to AI Medical Chatbot</label>
+                <div class="query-input-wrap">
+                  <input type="text" id="ragQueryInput" class="query-input" value="I have sudden crushing chest pain radiating to my left jaw" placeholder="Enter health query (e.g. hypertension advice or chest pain emergency)..." />
+                  <button type="button" class="btn btn-primary btn-sm" id="ragQueryBtn">Run Triage</button>
+                </div>
+                <div style="margin-top: 14px; font-size: 0.8rem; color: var(--text-muted);">
+                  💡 Try entering: <em>"guidelines for managing blood pressure"</em> vs <em>"crushing chest pain radiating to left arm"</em> or <em>"type 2 diabetes symptoms"</em>.
+                </div>
+              </div>
+
+              <div>
+                <label style="display: block; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">
+                  Real-time ChromaDB Retrieval & Guardrail Log
+                </label>
+                <div class="rag-log-box" id="ragLogBox">
+                  <div class="rag-log-entry">
+                    <span class="rag-log-timestamp">[READY]</span>
+                    <span>Awaiting user query for vector search & safety intercept.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: AI Echo Lens Model Benchmark Simulator -->
+          <div class="playground-tab-content" id="tabEchoLens" role="tabpanel">
+            <div class="benchmark-grid">
+              <div class="playground-input-group">
+                <label for="echoPromptSelect">Select Evaluation Benchmark Task</label>
+                <select id="echoPromptSelect" class="input-modern" style="margin-bottom: 12px;">
+                  <option value="code">Code Generation & Algorithmic Optimization</option>
+                  <option value="rag_eval">RAG Factuality & Hallucination Resistance</option>
+                  <option value="summarize">Medical Case Report Abstractive Summarization</option>
+                  <option value="json">Structured JSON Schema Extraction</option>
+                </select>
+
+                <div class="query-input-wrap">
+                  <input type="text" id="echoCustomPrompt" class="query-input" value="Write a Python function for RAG vector search with cosine similarity in NumPy" />
+                  <button type="button" class="btn btn-primary btn-sm" id="runEchoBenchmarkBtn">Run Benchmark</button>
+                </div>
+              </div>
+
+              <div id="echoBenchmarkResults" style="margin-top: 20px;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+                  <div class="echo-model-card" style="background: var(--bg-secondary); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); padding: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                      <strong style="font-size: 0.95rem;">Model A (OpenAI GPT-4o)</strong>
+                      <span class="badge" style="font-size: 0.7rem;">API v2</span>
+                    </div>
+                    <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px;">Latency: <strong style="color: var(--text-primary);" id="echoLatencyA">184 ms (-20%)</strong></div>
+                    <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px;">Eval Score: <strong style="color: var(--text-primary);" id="echoScoreA">96.4 / 100</strong></div>
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); margin-top: 8px; border-top: 1px solid var(--border-subtle); padding-top: 6px;" id="echoOutputA">
+                      High precision vector dot product with zero-copy normalization.
+                    </div>
+                  </div>
+
+                  <div class="echo-model-card" style="background: var(--bg-secondary); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); padding: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                      <strong style="font-size: 0.95rem;">Model B (Claude 3.5)</strong>
+                      <span class="badge" style="font-size: 0.7rem;">API v1</span>
+                    </div>
+                    <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px;">Latency: <strong style="color: var(--text-primary);" id="echoLatencyB">210 ms</strong></div>
+                    <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px;">Eval Score: <strong style="color: var(--text-primary);" id="echoScoreB">95.1 / 100</strong></div>
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); margin-top: 8px; border-top: 1px solid var(--border-subtle); padding-top: 6px;" id="echoOutputB">
+                      Clean idiomatic implementation with comprehensive docstring.
+                    </div>
+                  </div>
+
+                  <div class="echo-model-card" style="background: var(--bg-secondary); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); padding: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                      <strong style="font-size: 0.95rem;">Model C (Llama 3 70B)</strong>
+                      <span class="badge" style="font-size: 0.7rem;">Groq Fast</span>
+                    </div>
+                    <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px;">Latency: <strong style="color: var(--text-primary);" id="echoLatencyC">128 ms</strong></div>
+                    <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px;">Eval Score: <strong style="color: var(--text-primary);" id="echoScoreC">93.8 / 100</strong></div>
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); margin-top: 8px; border-top: 1px solid var(--border-subtle); padding-top: 6px;" id="echoOutputC">
+                      Ultra-low latency streaming response with type annotations.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TECHNICAL SKILLS MATRIX
+         ========================================================================= -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-pretitle">
+            <span class="badge-dot"></span>
+            <span>03 // CORE COMPETENCIES & TOOLING</span>
+          </div>
+          <h2 class="section-title">Technical Skills & Tooling</h2>
+          <p class="section-desc">
+            A comprehensive overview of my technical stack aligned with hands-on projects across Generative AI, Machine Learning, Backend APIs, and Data Systems.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <!-- Skills Filter Bar -->
+        <div class="skills-tab-nav" role="tablist">
+          <button type="button" class="skill-category-btn active" data-category="all">All Skills</button>
+          <button type="button" class="skill-category-btn" data-category="genai">Generative AI & NLP</button>
+          <button type="button" class="skill-category-btn" data-category="ml">Machine Learning & Data</button>
+          <button type="button" class="skill-category-btn" data-category="backend">APIs & Backend</button>
+          <button type="button" class="skill-category-btn" data-category="databases">Databases & Tools</button>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="skills-grid-container">
+          
+          <!-- Skill 1: Generative AI & NLP -->
+          <div class="skill-card-modern reveal" data-category="genai">
+            <div class="skill-card-head">
+              <div class="skill-title-grp">
+                <div class="skill-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path><path d="M12 6v6l4 2"></path></svg>
+                </div>
+                <h4>Generative AI & LLMs</h4>
+              </div>
+              <span class="skill-level-tag">94%</span>
+            </div>
+            <div class="skill-meter-bg"><div class="skill-meter-fill" data-width="94"></div></div>
+            <div class="skill-tags-list">
+              <span class="skill-mini-tag">Large Language Models (LLM)</span>
+              <span class="skill-mini-tag">RAG Pipelines</span>
+              <span class="skill-mini-tag">LangChain</span>
+              <span class="skill-mini-tag">OpenAI API</span>
+              <span class="skill-mini-tag">Hugging Face</span>
+            </div>
+          </div>
+
+          <!-- Skill 2: Prompt Engineering & Vector DBs -->
+          <div class="skill-card-modern reveal reveal-delay-1" data-category="genai">
+            <div class="skill-card-head">
+              <div class="skill-title-grp">
+                <div class="skill-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+                <h4>Prompt Engineering & Vector DBs</h4>
+              </div>
+              <span class="skill-level-tag">92%</span>
+            </div>
+            <div class="skill-meter-bg"><div class="skill-meter-fill" data-width="92"></div></div>
+            <div class="skill-tags-list">
+              <span class="skill-mini-tag">Prompt Optimization</span>
+              <span class="skill-mini-tag">ChromaDB</span>
+              <span class="skill-mini-tag">FAISS</span>
+              <span class="skill-mini-tag">Embeddings</span>
+              <span class="skill-mini-tag">Semantic Search</span>
+            </div>
+          </div>
+
+          <!-- Skill 3: Machine Learning & Scikit-Learn -->
+          <div class="skill-card-modern reveal reveal-delay-2" data-category="ml">
+            <div class="skill-card-head">
+              <div class="skill-title-grp">
+                <div class="skill-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg>
+                </div>
+                <h4>Machine Learning & Modeling</h4>
+              </div>
+              <span class="skill-level-tag">92%</span>
+            </div>
+            <div class="skill-meter-bg"><div class="skill-meter-fill" data-width="92"></div></div>
+            <div class="skill-tags-list">
+              <span class="skill-mini-tag">Scikit-Learn</span>
+              <span class="skill-mini-tag">Supervised Learning</span>
+              <span class="skill-mini-tag">Unsupervised Learning</span>
+              <span class="skill-mini-tag">Feature Engineering</span>
+              <span class="skill-mini-tag">Model Evaluation</span>
+            </div>
+          </div>
+
+          <!-- Skill 4: Data Analysis & ETL -->
+          <div class="skill-card-modern reveal reveal-delay-3" data-category="ml">
+            <div class="skill-card-head">
+              <div class="skill-title-grp">
+                <div class="skill-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                </div>
+                <h4>Exploratory Data Analysis & ETL</h4>
+              </div>
+              <span class="skill-level-tag">90%</span>
+            </div>
+            <div class="skill-meter-bg"><div class="skill-meter-fill" data-width="90"></div></div>
+            <div class="skill-tags-list">
+              <span class="skill-mini-tag">Pandas</span>
+              <span class="skill-mini-tag">NumPy</span>
+              <span class="skill-mini-tag">Data Cleaning & Prep</span>
+              <span class="skill-mini-tag">Imbalance Handling</span>
+              <span class="skill-mini-tag">Confusion Matrix</span>
+            </div>
+          </div>
+
+          <!-- Skill 5: Programming Languages -->
+          <div class="skill-card-modern reveal" data-category="backend">
+            <div class="skill-card-head">
+              <div class="skill-title-grp">
+                <div class="skill-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </div>
+                <h4>Programming Languages</h4>
+              </div>
+              <span class="skill-level-tag">95%</span>
+            </div>
+            <div class="skill-meter-bg"><div class="skill-meter-fill" data-width="95"></div></div>
+            <div class="skill-tags-list">
+              <span class="skill-mini-tag">Python</span>
+              <span class="skill-mini-tag">C</span>
+              <span class="skill-mini-tag">C++</span>
+              <span class="skill-mini-tag">Data Structures & Algorithms</span>
+            </div>
+          </div>
+
+          <!-- Skill 6: APIs & Backend Development -->
+          <div class="skill-card-modern reveal reveal-delay-1" data-category="backend">
+            <div class="skill-card-head">
+              <div class="skill-title-grp">
+                <div class="skill-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                </div>
+                <h4>APIs & Full-Stack Backend</h4>
+              </div>
+              <span class="skill-level-tag">88%</span>
+            </div>
+            <div class="skill-meter-bg"><div class="skill-meter-fill" data-width="88"></div></div>
+            <div class="skill-tags-list">
+              <span class="skill-mini-tag">REST API Design</span>
+              <span class="skill-mini-tag">JSON Services</span>
+              <span class="skill-mini-tag">AI Model Integration</span>
+              <span class="skill-mini-tag">Full-Stack App Dev</span>
+            </div>
+          </div>
+
+          <!-- Skill 7: Databases -->
+          <div class="skill-card-modern reveal reveal-delay-2" data-category="databases">
+            <div class="skill-card-head">
+              <div class="skill-title-grp">
+                <div class="skill-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.58 4 8 4s8-1.79 8-4M4 7c0-2.21 3.58-4 8-4s8 1.79 8 4m0 5c0 2.21-3.58 4-8 4s-8-1.79-8-4"></path></svg>
+                </div>
+                <h4>Databases & Cloud Stores</h4>
+              </div>
+              <span class="skill-level-tag">90%</span>
+            </div>
+            <div class="skill-meter-bg"><div class="skill-meter-fill" data-width="90"></div></div>
+            <div class="skill-tags-list">
+              <span class="skill-mini-tag">SQL</span>
+              <span class="skill-mini-tag">MySQL</span>
+              <span class="skill-mini-tag">PostgreSQL</span>
+              <span class="skill-mini-tag">Google Firebase</span>
+            </div>
+          </div>
+
+          <!-- Skill 8: Tools & Problem Solving -->
+          <div class="skill-card-modern reveal reveal-delay-3" data-category="databases">
+            <div class="skill-card-head">
+              <div class="skill-title-grp">
+                <div class="skill-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                </div>
+                <h4>Tools & Engineering Practices</h4>
+              </div>
+              <span class="skill-level-tag">92%</span>
+            </div>
+            <div class="skill-meter-bg"><div class="skill-meter-fill" data-width="92"></div></div>
+            <div class="skill-tags-list">
+              <span class="skill-mini-tag">Git & GitHub</span>
+              <span class="skill-mini-tag">Problem Solving</span>
+              <span class="skill-mini-tag">Debugging & Testing</span>
+              <span class="skill-mini-tag">Data Structures</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         FEATURED PROJECTS SECTION
+         ========================================================================= -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-pretitle">
+            <span class="badge-dot"></span>
+            <span>04 // PRODUCTION REPOSITORIES & PROJECTS</span>
+          </div>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">
+            Hands-on projects spanning Generative AI RAG chatbots, multi-model LLM benchmarking, ML fraud detection engines, and healthcare workflow automation.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="projects-filter-bar">
+          <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="genai">GenAI & LLMs</button>
+          <button type="button" class="filter-btn" data-filter="ml">Machine Learning</button>
+          <button type="button" class="filter-btn" data-filter="healthcare">Healthcare AI</button>
+          <button type="button" class="filter-btn" data-filter="analytics">Data Analytics</button>
+        </div>
+
+        <!-- Projects Masonry Grid -->
+        <div class="projects-masonry">
+          
+          <!-- PROJECT 1: AI Medical Chatbot (Ongoing) -->
+          <div class="project-card-monochrome reveal" data-category="genai healthcare">
+            <div class="project-header-preview">
+              <div class="project-pattern-bg"></div>
+              <div class="project-card-top-row">
+                <span class="project-category-badge">GENAI // RAG & HEALTHCARE</span>
+                <div class="project-icon-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                </div>
+              </div>
+              <div class="project-metrics-preview">
+                <span class="preview-metric-value">RAG Grounded</span>
+                <span class="preview-metric-label">Embedding + Vector Search (ChromaDB/FAISS)</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">AI Medical Chatbot (Ongoing)</h3>
+              <p class="project-summary">
+                Building an AI-powered medical chatbot using Generative AI, Large Language Models (LLMs), and Retrieval-Augmented Generation (RAG) to deliver accurate, context-aware medical responses. Designing the RAG retrieval pipeline (embedding + vector search) to ground responses in trusted knowledge sources and reduce hallucinations.
+              </p>
+              <div class="project-tech-stack">
+                <span class="badge">GenAI</span>
+                <span class="badge">LLM</span>
+                <span class="badge">RAG</span>
+                <span class="badge">LangChain</span>
+                <span class="badge">Prompt Engineering</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-link-action" data-project-id="aimedical">
+                  Deep Case Study →
+                </button>
+                <span class="badge badge-outline">Ongoing Build</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: AI Echo Lens -->
+          <div class="project-card-monochrome reveal reveal-delay-1" data-category="genai analytics">
+            <div class="project-header-preview">
+              <div class="project-pattern-bg"></div>
+              <div class="project-card-top-row">
+                <span class="project-category-badge">GENAI // LLM EVALUATION</span>
+                <div class="project-icon-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+              </div>
+              <div class="project-metrics-preview">
+                <span class="preview-metric-value">-20%</span>
+                <span class="preview-metric-label">Response Latency Optimization</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">AI Echo Lens — LLM Evaluation Platform</h3>
+              <p class="project-summary">
+                Built a full-stack evaluation platform to benchmark LLM outputs across multiple models via API integration. Optimized API calls and backend request handling to reduce response latency by 20% across side-by-side model comparisons, with real-time result visualization.
+              </p>
+              <div class="project-tech-stack">
+                <span class="badge">Python</span>
+                <span class="badge">GenAI APIs</span>
+                <span class="badge">LLM Evaluation</span>
+                <span class="badge">Full-Stack</span>
+                <span class="badge">REST API</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-link-action" data-project-id="echolens">
+                  Deep Case Study →
+                </button>
+                <span class="badge badge-outline">Benchmarking Suite</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 3: Credit Card Fraud Predictor -->
+          <div class="project-card-monochrome reveal reveal-delay-2" data-category="ml analytics">
+            <div class="project-header-preview">
+              <div class="project-pattern-bg"></div>
+              <div class="project-card-top-row">
+                <span class="project-category-badge">MACHINE LEARNING</span>
+                <div class="project-icon-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+              </div>
+              <div class="project-metrics-preview">
+                <span class="preview-metric-value">94% Precision</span>
+                <span class="preview-metric-label">Analyzed 200k+ Transactions</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Credit Card Fraud Predictor</h3>
+              <p class="project-summary">
+                Engineered an ML classification model analyzing 200k+ transactions, identifying anomalies with 94% precision and reducing false-positive fraud flags by 15% through rigorous EDA and data cleaning. Applied feature engineering and evaluation metrics to handle class imbalance.
+              </p>
+              <div class="project-tech-stack">
+                <span class="badge">Python</span>
+                <span class="badge">Scikit-Learn</span>
+                <span class="badge">SQL</span>
+                <span class="badge">Pandas</span>
+                <span class="badge">Feature Engineering</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-link-action" data-project-id="fraudpredictor">
+                  Deep Case Study →
+                </button>
+                <span class="badge badge-outline">-15% False Positives</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 4: Maarsetu — Medical Automation Hub -->
+          <div class="project-card-monochrome reveal" data-category="healthcare backend">
+            <div class="project-header-preview">
+              <div class="project-pattern-bg"></div>
+              <div class="project-card-top-row">
+                <span class="project-category-badge">BACKEND // HEALTHCARE AUTOMATION</span>
+                <div class="project-icon-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+              </div>
+              <div class="project-metrics-preview">
+                <span class="preview-metric-value">Digitized Workflows</span>
+                <span class="preview-metric-label">Patient Registration to Reports</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Maarsetu — Medical Automation Hub</h3>
+              <p class="project-summary">
+                Built a medical automation hub digitizing hospital workflows — patient registration, appointment scheduling, prescription tracking, and diagnostic report generation. Designed backend logic and queried SQL database layer, cutting record-processing time for hospital staff.
+              </p>
+              <div class="project-tech-stack">
+                <span class="badge">Python</span>
+                <span class="badge">SQL</span>
+                <span class="badge">Backend Services</span>
+                <span class="badge">Database Integration</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-link-action" data-project-id="maarsetu">
+                  Deep Case Study →
+                </button>
+                <span class="badge badge-outline">Hospital Portal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 5: Autonomous Deep Research Agent -->
+          <div class="project-card-monochrome reveal reveal-delay-1" data-category="genai">
+            <div class="project-header-preview">
+              <div class="project-pattern-bg"></div>
+              <div class="project-card-top-row">
+                <span class="project-category-badge">AUTONOMOUS SYSTEMS // MULTI-AGENT</span>
+                <div class="project-icon-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </div>
+              </div>
+              <div class="project-metrics-preview">
+                <span class="preview-metric-value">Multi-Agent</span>
+                <span class="preview-metric-label">Autonomous Web Synthesis & Fact Check</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Autonomous Multi-Agent Research System</h3>
+              <p class="project-summary">
+                An asynchronous multi-agent engine orchestrating deep web search queries, extracting academic citations, evaluating source reliability, and compiling grounded technical research briefs with structured references.
+              </p>
+              <div class="project-tech-stack">
+                <span class="badge">LangChain</span>
+                <span class="badge">Python</span>
+                <span class="badge">OpenAI API</span>
+                <span class="badge">FastAPI</span>
+                <span class="badge">AsyncIO</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-link-action" data-project-id="researchagent">
+                  Deep Case Study →
+                </button>
+                <span class="badge badge-outline">Multi-Agent Flow</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 6: Zomato Consumer Trend Intelligence -->
+          <div class="project-card-monochrome reveal reveal-delay-2" data-category="analytics">
+            <div class="project-header-preview">
+              <div class="project-pattern-bg"></div>
+              <div class="project-card-top-row">
+                <span class="project-category-badge">DATA ANALYTICS // EDA</span>
+                <div class="project-icon-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                </div>
+              </div>
+              <div class="project-metrics-preview">
+                <span class="preview-metric-value">EDA Suite</span>
+                <span class="preview-metric-label">Price Elasticity & Rating Distributions</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Zomato Consumer Trend Intelligence</h3>
+              <p class="project-summary">
+                In-depth statistical modeling examining consumer price sensitivity, online vs offline dining distributions, and multi-factor voting density across restaurant genres with Pandas and Seaborn.
+              </p>
+              <div class="project-tech-stack">
+                <span class="badge">Python</span>
+                <span class="badge">Pandas</span>
+                <span class="badge">Matplotlib</span>
+                <span class="badge">Seaborn</span>
+                <span class="badge">EDA</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-link-action" data-project-id="zomato">
+                  Deep Case Study →
+                </button>
+                <span class="badge badge-outline">Statistical EDA</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         EXPERIENCE, CERTIFICATIONS & EDUCATION TIMELINE
+         ========================================================================= -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-pretitle">
+            <span class="badge-dot"></span>
+            <span>05 // TRACK RECORD & CREDENTIALS</span>
+          </div>
+          <h2 class="section-title">Experience, Certifications & Education</h2>
+          <p class="section-desc">
+            Hands-on project engineering experience, industry job simulations at top global firms, and formal academic foundation in Artificial Intelligence and Machine Learning.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="timeline-section-grid">
+          <!-- Experience & Job Simulations Column -->
+          <div>
+            <h3 class="timeline-column-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              Project Experience & Job Simulations
+            </h3>
+
+            <div class="timeline-track">
+              
+              <!-- Item 1: GenAI & ML Development -->
+              <div class="timeline-card reveal">
+                <span class="timeline-time-badge">2024 — PRESENT</span>
+                <h4 class="timeline-role">Generative AI & Machine Learning Developer</h4>
+                <div class="timeline-company">Independent Project & Systems Development</div>
+                <p class="timeline-desc">
+                  Designing, building, and deploying LLM applications, RAG retrieval pipelines, Scikit-Learn predictive engines, and full-stack database solutions.
+                </p>
+                <ul class="timeline-bullets">
+                  <li>Engineered <strong>AI Medical Chatbot</strong> with RAG pipeline (vector search + embeddings) grounding LLM responses in medical resources.</li>
+                  <li>Built <strong>AI Echo Lens</strong> evaluation platform benchmarking multiple LLMs, optimizing API request handling to reduce latency by 20%.</li>
+                  <li>Trained <strong>Credit Card Fraud Predictor</strong> on 200k+ transactions achieving 94% precision and cutting false-positives by 15%.</li>
+                  <li>Developed <strong>Maarsetu Medical Automation Hub</strong> digitizing patient flows and hospital SQL database operations.</li>
+                </ul>
+                <div class="skill-tags-list">
+                  <span class="skill-mini-tag">LangChain</span>
+                  <span class="skill-mini-tag">RAG</span>
+                  <span class="skill-mini-tag">Python</span>
+                  <span class="skill-mini-tag">Scikit-Learn</span>
+                  <span class="skill-mini-tag">SQL</span>
+                </div>
+              </div>
+
+              <!-- Item 2: TATA Forage Simulation -->
+              <div class="timeline-card reveal reveal-delay-1">
+                <span class="timeline-time-badge">JUNE 2026</span>
+                <h4 class="timeline-role">GenAI Powered Data Analytics Job Simulation</h4>
+                <div class="timeline-company">TATA / Forage</div>
+                <p class="timeline-desc">
+                  Completed job simulation applying Generative AI methodologies to complex data analytics workflows, insight generation, and executive data presentation.
+                </p>
+                <div class="skill-tags-list">
+                  <span class="skill-mini-tag">GenAI Analytics</span>
+                  <span class="skill-mini-tag">Business Insights</span>
+                  <span class="skill-mini-tag">Prompt Engineering</span>
+                </div>
+              </div>
+
+              <!-- Item 3: Deloitte Forage Simulation -->
+              <div class="timeline-card reveal reveal-delay-2">
+                <span class="timeline-time-badge">JUNE 2026</span>
+                <h4 class="timeline-role">Data Analytics Job Simulation</h4>
+                <div class="timeline-company">Deloitte / Forage</div>
+                <p class="timeline-desc">
+                  Executed data analysis simulations analyzing client datasets, translating business requirements into technical solutions, and designing dashboard visual insights.
+                </p>
+                <div class="skill-tags-list">
+                  <span class="skill-mini-tag">Data Cleaning</span>
+                  <span class="skill-mini-tag">ETL</span>
+                  <span class="skill-mini-tag">EDA</span>
+                </div>
+              </div>
+
+              <!-- Item 4: Infosys Python for Data Science -->
+              <div class="timeline-card reveal reveal-delay-3">
+                <span class="timeline-time-badge">OCTOBER 2025</span>
+                <h4 class="timeline-role">Python for Data Science</h4>
+                <div class="timeline-company">Infosys</div>
+                <p class="timeline-desc">
+                  Comprehensive training in scientific Python libraries (Pandas, NumPy), data manipulation, statistical analysis, and algorithmic implementations.
+                </p>
+                <div class="skill-tags-list">
+                  <span class="skill-mini-tag">Python</span>
+                  <span class="skill-mini-tag">Pandas</span>
+                  <span class="skill-mini-tag">NumPy</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Education & Certifications Column -->
+          <div>
+            <h3 class="timeline-column-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+              Education & Certifications
+            </h3>
+
+            <div class="timeline-track">
+              
+              <!-- Education Item -->
+              <div class="timeline-card reveal">
+                <span class="timeline-time-badge">EXPECTED GRADUATION: 2027</span>
+                <h4 class="timeline-role">Bachelor of Technology (B.Tech)</h4>
+                <div class="timeline-company">Computer Science & Engineering (AI & ML)</div>
+                <p style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem; margin-bottom: 6px;">
+                  Shri Shankaracharya Technical Campus, Bhilai, Chhattisgarh
+                </p>
+                <p class="timeline-desc">
+                  Rigorous curriculum in Artificial Intelligence, Machine Learning, Large Language Models, Deep Learning, Data Structures & Algorithms, Database Management Systems, and Computer Networks.
+                </p>
+              </div>
+
+              <!-- Certification 1: Generative AI Certification -->
+              <div class="timeline-card reveal reveal-delay-1">
+                <span class="timeline-time-badge">PROFESSIONAL CERTIFICATION</span>
+                <h4 class="timeline-role">Certification in Generative AI</h4>
+                <div class="timeline-company">Specialized AI Credential</div>
+                <p class="timeline-desc">
+                  Comprehensive training in Large Language Models (LLM), Retrieval-Augmented Generation (RAG), prompt optimization strategies, LangChain orchestration, and OpenAI API integration.
+                </p>
+                <div class="skill-tags-list">
+                  <span class="skill-mini-tag">Generative AI</span>
+                  <span class="skill-mini-tag">LLMs</span>
+                  <span class="skill-mini-tag">RAG</span>
+                  <span class="skill-mini-tag">Prompt Engineering</span>
+                </div>
+              </div>
+
+              <!-- Certification 2: TATA Forage Simulation -->
+              <div class="timeline-card reveal reveal-delay-2">
+                <span class="timeline-time-badge">JUNE 2026 · TATA / FORAGE</span>
+                <h4 class="timeline-role">GenAI Powered Data Analytics Job Simulation</h4>
+                <div class="timeline-company">Tata Group & Forage</div>
+                <p class="timeline-desc">
+                  Applied Generative AI techniques to data analytics workflows, automated data querying, prompt-driven insight generation, and executive reporting.
+                </p>
+                <div class="skill-tags-list">
+                  <span class="skill-mini-tag">GenAI Analytics</span>
+                  <span class="skill-mini-tag">Business Insights</span>
+                  <span class="skill-mini-tag">Data Interpretation</span>
+                </div>
+              </div>
+
+              <!-- Certification 3: Deloitte Forage Simulation -->
+              <div class="timeline-card reveal reveal-delay-3">
+                <span class="timeline-time-badge">JUNE 2026 · DELOITTE / FORAGE</span>
+                <h4 class="timeline-role">Data Analytics Job Simulation</h4>
+                <div class="timeline-company">Deloitte & Forage</div>
+                <p class="timeline-desc">
+                  Executed data analysis simulations, client data cleaning & ETL workflows, statistical hypothesis testing, and executive visual reporting.
+                </p>
+                <div class="skill-tags-list">
+                  <span class="skill-mini-tag">Data Cleaning</span>
+                  <span class="skill-mini-tag">ETL</span>
+                  <span class="skill-mini-tag">EDA</span>
+                </div>
+              </div>
+
+              <!-- Certification 4: Infosys Python for Data Science -->
+              <div class="timeline-card reveal reveal-delay-4">
+                <span class="timeline-time-badge">OCTOBER 2025 · INFOSYS</span>
+                <h4 class="timeline-role">Python for Data Science</h4>
+                <div class="timeline-company">Infosys</div>
+                <p class="timeline-desc">
+                  Mastered scientific Python ecosystem (Pandas, NumPy), data manipulation, algorithmic problem solving, and statistical data modeling.
+                </p>
+                <div class="skill-tags-list">
+                  <span class="skill-mini-tag">Python</span>
+                  <span class="skill-mini-tag">Pandas</span>
+                  <span class="skill-mini-tag">NumPy</span>
+                  <span class="skill-mini-tag">Statistics</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         CONTACT SECTION
+         ========================================================================= -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-pretitle">
+            <span class="badge-dot"></span>
+            <span>06 // INITIATE TRANSMISSION</span>
+          </div>
+          <h2 class="section-title">Let's Connect & Collaborate</h2>
+          <p class="section-desc">
+            Seeking Generative AI / Machine Learning Developer roles, internship opportunities, and innovative AI engineering projects. Reach out directly via email, phone, or LinkedIn.
+          </p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Panel -->
+          <div class="contact-info-panel reveal">
+            <p class="contact-intro-text">
+              Looking for a dedicated Generative AI and ML developer who can design RAG retrieval pipelines, build low-latency evaluation platforms, and integrate full-stack AI services? Reach out directly through the verified channels below.
+            </p>
+
+            <div class="contact-channels">
+              <!-- Email -->
+              <div class="contact-channel-card">
+                <div class="channel-left">
+                  <div class="channel-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </div>
+                  <div class="channel-details">
+                    <span>Direct Email</span>
+                    <strong>prakashkumarsingh871@gmail.com</strong>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="prakashkumarsingh871@gmail.com">COPY</button>
+              </div>
+
+              <!-- Phone -->
+              <div class="contact-channel-card">
+                <div class="channel-left">
+                  <div class="channel-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  </div>
+                  <div class="channel-details">
+                    <span>Phone Number</span>
+                    <strong>+91 8109988817</strong>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="+91 8109988817">COPY</button>
+              </div>
+
+              <!-- GitHub -->
+              <div class="contact-channel-card">
+                <div class="channel-left">
+                  <div class="channel-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  </div>
+                  <div class="channel-details">
+                    <span>GitHub Repositories</span>
+                    <strong>github.com/prakashkumarsingh871-pks</strong>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="https://github.com/prakashkumarsingh871-pks">COPY</button>
+              </div>
+
+              <!-- Location -->
+              <div class="contact-channel-card">
+                <div class="channel-left">
+                  <div class="channel-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  </div>
+                  <div class="channel-details">
+                    <span>Location</span>
+                    <strong>Bhilai, Chhattisgarh, India</strong>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="Bhilai, Chhattisgarh, India">COPY</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-card reveal reveal-delay-1">
+            <form id="portfolioContactForm" novalidate>
+              <div class="form-group-modern">
+                <label for="contactName">Your Full Name *</label>
+                <input type="text" id="contactName" class="input-modern" placeholder="e.g. Alex Morgan" required />
+              </div>
+
+              <div class="form-group-modern">
+                <label for="contactEmail">Email Address *</label>
+                <input type="email" id="contactEmail" class="input-modern" placeholder="alex@company.com" required />
+              </div>
+
+              <div class="form-group-modern">
+                <label for="contactSubject">Subject / Opportunity</label>
+                <input type="text" id="contactSubject" class="input-modern" placeholder="e.g. GenAI / ML Developer Opportunity" />
+              </div>
+
+              <div class="form-group-modern">
+                <label for="contactMsg">
+                  <span>Message *</span>
+                  <span class="form-char-count" id="contactMsgCount">0/500</span>
+                </label>
+                <textarea id="contactMsg" class="textarea-modern" maxlength="500" placeholder="Describe your team requirements, project, or collaboration opportunity..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" id="sendMsgBtn">
+                Transmit Message
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+
+              <div class="form-status-alert" id="formStatusAlert"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">PRAKASH KUMAR SINGH</div>
+          <p class="footer-tagline">
+            Generative AI & Machine Learning Developer · Building LLM solutions, RAG retrieval pipelines, and scalable backend applications.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-links-list">
+            <li><a href="#hero">Top // Introduction</a></li>
+            <li><a href="#about">About & Summary</a></li>
+            <li><a href="#playground">Interactive AI Playground</a></li>
+            <li><a href="#projects">Featured Projects</a></li>
+            <li><a href="#skills">Skills & Stack</a></li>
+            <li><a href="#experience">Experience & Education</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Engineering Tools</div>
+          <ul class="footer-links-list">
+            <li><a href="#tabTokenizer" onclick="document.getElementById('tab1Btn').click(); document.getElementById('playground').scrollIntoView({behavior: 'smooth'});">Live BPE Tokenizer</a></li>
+            <li><a href="#tabCreditRisk" onclick="document.getElementById('tab2Btn').click(); document.getElementById('playground').scrollIntoView({behavior: 'smooth'});">Fraud Anomaly Predictor</a></li>
+            <li><a href="#tabRAGGuard" onclick="document.getElementById('tab3Btn').click(); document.getElementById('playground').scrollIntoView({behavior: 'smooth'});">Medical RAG Guardrail</a></li>
+            <li><a href="#tabEchoLens" onclick="document.getElementById('tab4Btn').click(); document.getElementById('playground').scrollIntoView({behavior: 'smooth'});">AI Echo Lens Benchmark</a></li>
+            <li><a href="#" class="open-resume-btn">Printable Curriculum Vitae</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Prakash Kumar Singh · Bhilai, Chhattisgarh, India · All Rights Reserved</div>
+        <div style="display: flex; gap: 16px; align-items: center;">
+          <span>Tip: Press <kbd style="background: var(--bg-tertiary); padding: 2px 6px; border: 1px solid var(--border-medium); border-radius: 3px;">T</kbd> to toggle theme</span>
+          <a href="#hero" style="font-weight: 700; color: var(--text-primary);">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       PROJECT CASE STUDY MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title" id="modalProjectTitle">Project Case Study</span>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close Case Study Modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalDynamicContent">
+        <!-- Injected dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       RESUME VIEWER MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+    <div class="modal-container" style="max-width: 840px;">
+      <div class="modal-header">
+        <span class="modal-title" id="resumeModalTitle">Curriculum Vitae — Prakash Kumar Singh</span>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="printResumeBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Print / Save PDF
+          </button>
+          <button type="button" class="modal-close-btn" id="closeResumeBtn" aria-label="Close Resume Modal">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" style="font-size: 0.9rem; line-height: 1.7;">
+        <div style="border-bottom: 2px solid var(--text-primary); padding-bottom: 16px; margin-bottom: 20px;">
+          <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin-bottom: 2px;">PRAKASH KUMAR SINGH</h2>
+          <div style="font-family: var(--font-mono); font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); margin-top: 2px;">
+            Generative AI Developer | LLM • RAG • Prompt Engineering | Python & Backend Development
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 14px;">
+            <span>📍 Bhilai, Chhattisgarh, India</span>
+            <span>📞 +91 8109988817</span>
+            <span>✉️ prakashkumarsingh871@gmail.com</span>
+            <span>🔗 github.com/prakashkumarsingh871-pks</span>
+          </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div style="margin-bottom: 20px;">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-medium); padding-bottom: 4px; margin-bottom: 8px;">
+            Professional Summary
+          </h4>
+          <p style="color: var(--text-secondary);">
+            B.Tech Computer Science & Engineering (AI & ML) student (Expected 2027) with hands-on experience developing Generative AI and Python-based applications. Skilled in building and integrating Large Language Model (LLM) solutions using LangChain, OpenAI APIs, and Retrieval-Augmented Generation (RAG) pipelines, with working knowledge of prompt engineering strategies to optimize model outputs. Comfortable designing APIs and backend logic, working with SQL databases, and collaborating across teams to translate business requirements into working AI-driven solutions. Seeking a Generative AI / Machine Learning Developer role to build, integrate, and deploy intelligent, production-ready AI systems.
+          </p>
+        </div>
+
+        <!-- Technical Skills -->
+        <div style="margin-bottom: 20px;">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-medium); padding-bottom: 4px; margin-bottom: 8px;">
+            Technical Skills
+          </h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 5px; color: var(--text-secondary);">
+            <li><strong>Programming Languages:</strong> Python, C, C++</li>
+            <li><strong>Generative AI & NLP:</strong> Large Language Models (LLM), Retrieval-Augmented Generation (RAG), Prompt Engineering, LangChain, OpenAI API, Hugging Face & Transformers (working knowledge)</li>
+            <li><strong>Machine Learning & Deep Learning:</strong> Scikit-Learn, Exploratory Data Analysis (Pandas, NumPy), Model Evaluation, Supervised/Unsupervised Learning, Feature Engineering</li>
+            <li><strong>APIs & Backend:</strong> REST API design & integration, JSON, backend service integration with AI models, Full-stack app development</li>
+            <li><strong>Vector Databases (Exposure):</strong> FAISS / ChromaDB concepts applied while building RAG retrieval pipelines</li>
+            <li><strong>Databases:</strong> SQL, MySQL, PostgreSQL, Google Firebase</li>
+            <li><strong>Tools & Other:</strong> Git, GitHub, Data Structures & Algorithms, Problem Solving, Debugging & Testing</li>
+          </ul>
+        </div>
+
+        <!-- Projects -->
+        <div style="margin-bottom: 20px;">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-medium); padding-bottom: 4px; margin-bottom: 8px;">
+            Projects
+          </h4>
+          
+          <div style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <strong>AI Medical Chatbot (Ongoing)</strong>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">GenAI, LLM, RAG, LangChain, Prompt Engineering</span>
+            </div>
+            <ul style="padding-left: 18px; margin-top: 4px; color: var(--text-secondary);">
+              <li>Building an AI-powered medical chatbot using Generative AI, Large Language Models (LLM), and Retrieval-Augmented Generation (RAG) to deliver accurate, context-aware medical responses.</li>
+              <li>Designing the RAG retrieval pipeline (embedding + vector search) to ground LLM responses in trusted medical knowledge sources, reducing hallucinations and improving answer relevance.</li>
+              <li>Applying prompt engineering techniques to structure queries and improve response quality and consistency.</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <strong>AI Echo Lens</strong>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">Python, GenAI APIs, LLM Evaluation, Full-Stack</span>
+            </div>
+            <ul style="padding-left: 18px; margin-top: 4px; color: var(--text-secondary);">
+              <li>Built a full-stack evaluation platform to benchmark LLM outputs across multiple models via API integration.</li>
+              <li>Optimized API calls and backend request handling to reduce response latency by 20% across side-by-side model comparisons.</li>
+              <li>Designed the frontend-backend interaction for real-time model comparison and result visualization.</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <strong>Credit Card Fraud Predictor</strong>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">Python, Scikit-Learn, SQL, EDA</span>
+            </div>
+            <ul style="padding-left: 18px; margin-top: 4px; color: var(--text-secondary);">
+              <li>Engineered an ML classification model analyzing 200k+ transactions, identifying anomalies with 94% precision and reducing false-positive fraud flags by 15% through rigorous EDA.</li>
+              <li>Applied feature engineering and model evaluation techniques (precision, recall, confusion matrix) to handle class imbalance in fraud detection.</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <strong>Maarsetu — Medical Automation Hub</strong>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">Python, SQL, Backend Services</span>
+            </div>
+            <ul style="padding-left: 18px; margin-top: 4px; color: var(--text-secondary);">
+              <li>Built a medical automation hub digitizing hospital workflows — patient registration, appointment scheduling, prescription tracking, and diagnostic report generation.</li>
+              <li>Designed backend logic and queried SQL database layer, cutting record-processing time for hospital staff.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div style="margin-bottom: 20px;">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-medium); padding-bottom: 4px; margin-bottom: 8px;">
+            Education
+          </h4>
+          <p style="color: var(--text-secondary); margin-bottom: 2px;">
+            <strong>Bachelor of Technology (B.Tech) — Computer Science & Engineering (AI & ML)</strong> | <em>Expected Graduation: 2027</em>
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">
+            Shri Shankaracharya Technical Campus, Bhilai, Chhattisgarh
+          </p>
+        </div>
+
+        <!-- Certifications -->
+        <div>
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-medium); padding-bottom: 4px; margin-bottom: 10px;">
+            Certifications & Industry Job Simulations
+          </h4>
+          <div style="display: flex; flex-direction: column; gap: 10px; color: var(--text-secondary);">
+            <div style="border-left: 2px solid var(--text-primary); padding-left: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <strong>GenAI Powered Data Analytics Job Simulation</strong>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">TATA / Forage · June 2026</span>
+              </div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
+                Applied Generative AI techniques to enterprise data analytics pipelines, automated insights generation, and business reporting.
+              </div>
+            </div>
+
+            <div style="border-left: 2px solid var(--text-primary); padding-left: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <strong>Data Analytics Job Simulation</strong>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">Deloitte / Forage · June 2026</span>
+              </div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
+                Executed end-to-end data analysis, client dataset cleaning, ETL workflows, and statistical dashboard visual modeling.
+              </div>
+            </div>
+
+            <div style="border-left: 2px solid var(--text-primary); padding-left: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <strong>Python for Data Science</strong>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">Infosys · October 2025</span>
+              </div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
+                Scientific Python ecosystem (Pandas, NumPy), data manipulation, algorithmic problem solving, and statistical modeling.
+              </div>
+            </div>
+
+            <div style="border-left: 2px solid var(--text-primary); padding-left: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <strong>Certification in Generative AI</strong>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">Specialized Credential</span>
+              </div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
+                Large Language Models (LLM), LangChain orchestration, RAG pipelines, OpenAI API, and prompt engineering strategies.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container Placeholder -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
