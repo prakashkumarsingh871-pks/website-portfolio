@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CMS Studio // Portfolio Management Console</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* CMS Studio Standalone Page Layout */
+    body.studio-body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .studio-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-medium);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .studio-brand-grp {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .studio-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-radius: var(--radius-xs);
+      letter-spacing: 0.06em;
+    }
+
+    .studio-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .studio-status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      background: var(--bg-tertiary);
+      border-radius: 9999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .studio-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+    }
+
+    .studio-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .studio-container {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: calc(100vh - 65px);
+    }
+
+    .studio-sidebar {
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border-medium);
+      padding: 24px 16px;
+      position: sticky;
+      top: 65px;
+      height: calc(100vh - 65px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .studio-sidebar-header {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 12px 10px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .studio-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all var(--tr-fast);
+      width: 100%;
+    }
+
+    .studio-nav-item:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .studio-nav-item.active {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--border-strong);
+      font-weight: 700;
+    }
+
+    .studio-main-content {
+      padding: 32px 40px 100px;
+      overflow-y: auto;
+      background: var(--bg-primary);
+    }
+
+    .studio-pane {
+      display: none;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .studio-pane.active {
+      display: block;
+    }
+
+    /* Floating Save Bar */
+    .studio-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-medium);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 999;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Standalone Lock Overlay */
+    .studio-lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .studio-lock-screen.hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 960px) {
+      .studio-container {
+        grid-template-columns: 1fr;
+      }
+      .studio-sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-medium);
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 12px;
+      }
+      .studio-nav-item {
+        white-space: nowrap;
+        padding: 8px 12px;
+      }
+      .studio-main-content {
+        padding: 20px 16px 90px;
+      }
+    }
+  </style>
+</head>
+
+<body class="studio-body">
+
+  <!-- =========================================================================
+       PIN AUTHENTICATION LOCK SCREEN (Shown when PIN Protection is active)
+       ========================================================================= -->
+  <div class="studio-lock-screen" id="studioLockScreen">
+    <div class="pin-modal-card">
+      <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">
+        SECURITY CHECKPOINT
+      </div>
+      <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 8px;">
+        PKS Studio Access
+      </h3>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 8px;">
+        Enter your 4-digit security PIN to unlock the Portfolio Management Studio.
+      </p>
+
+      <form id="studioPinForm">
+        <div class="pin-input-group">
+          <input type="password" maxlength="1" class="pin-digit-input" id="studioPinDigit1" autocomplete="off" autofocus />
+          <input type="password" maxlength="1" class="pin-digit-input" id="studioPinDigit2" autocomplete="off" />
+          <input type="password" maxlength="1" class="pin-digit-input" id="studioPinDigit3" autocomplete="off" />
+          <input type="password" maxlength="1" class="pin-digit-input" id="studioPinDigit4" autocomplete="off" />
+        </div>
+        <div id="studioPinError" style="color: var(--text-primary); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; margin-bottom: 14px; display: none;">
+          ✕ Invalid PIN. Please try again.
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <a href="index.html" class="btn btn-secondary btn-sm">← Back to Website</a>
+          <button type="submit" class="btn btn-primary btn-sm" id="studioUnlockBtn">Unlock Studio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       STUDIO TOP NAVIGATION BAR
+       ========================================================================= -->
+  <header class="studio-navbar">
+    <div class="studio-brand-grp">
+      <span class="studio-badge">PKS LIVE</span>
+      <h1 class="studio-title">CMS Studio Dashboard</h1>
+      <div class="studio-status-indicator">
+        <span class="studio-status-dot"></span>
+        <span>LIVE SYNC ACTIVE</span>
+      </div>
+    </div>
+
+    <div class="studio-nav-actions">
+      <!-- Public Website Link -->
+      <a href="index.html" class="btn btn-secondary btn-sm" title="View Public Website">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+        View Public Site
+      </a>
+
+      <!-- Lock Studio Button -->
+      <button type="button" class="btn btn-secondary btn-sm" id="lockStudioBtn" title="Lock CMS Studio">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        Lock
+      </button>
+
+      <!-- Theme Toggle -->
+      <button type="button" class="btn-icon" id="studioThemeToggle" title="Toggle Light/Dark Theme (or press 'T')" aria-label="Toggle Theme">
+        <span id="studioThemeIcon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Top Save Button -->
+      <button type="button" class="btn btn-primary btn-sm save-all-trigger-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
+        Save & Apply Live
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CMS STUDIO CONTAINER (Sidebar + Form Panels)
+       ========================================================================= -->
+  <div class="studio-container">
+
+    <!-- Sidebar Navigation -->
+    <nav class="studio-sidebar" aria-label="Studio Categories">
+      <div class="studio-sidebar-header">Management Modules</div>
+
+      <button type="button" class="studio-nav-item active" data-pane="paneHero">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Hero & Identity</span>
+      </button>
+
+      <button type="button" class="studio-nav-item" data-pane="paneStats">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span>Stats & Metrics</span>
+      </button>
+
+      <button type="button" class="studio-nav-item" data-pane="paneAbout">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span>About & Focus</span>
+      </button>
+
+      <button type="button" class="studio-nav-item" data-pane="paneSkills">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>Skills Matrix</span>
+      </button>
+
+      <button type="button" class="studio-nav-item" data-pane="paneProjects">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Projects & Case Studies</span>
+      </button>
+
+      <button type="button" class="studio-nav-item" data-pane="paneExp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        <span>Experience & Education</span>
+      </button>
+
+      <button type="button" class="studio-nav-item" data-pane="paneContact">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        <span>Social & Contact</span>
+      </button>
+
+      <button type="button" class="studio-nav-item" data-pane="paneSettings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+          </path>
+        </svg>
+        <span>Security & Backup</span>
+      </button>
+    </nav>
+
+    <!-- Content Area -->
+    <main class="studio-main-content">
+
+      <!-- PANE 1: HERO & IDENTITY -->
+      <div class="studio-pane active" id="paneHero">
+        <div class="pane-heading">
+          <h2 class="pane-title">Hero Section & Primary Identity</h2>
+          <p class="pane-sub">Configure your full name, typewriter rotating roles, hero bio, status pill, and architectural terminal specs.</p>
+        </div>
+
+        <div class="dash-form-grid">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashHeroName">Full Name</label>
+            <input type="text" id="dashHeroName" class="dash-input" placeholder="Prakash Kumar Singh" />
+          </div>
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashHeroBadge">Brand Badge Initials</label>
+            <input type="text" id="dashHeroBadge" class="dash-input" placeholder="PKS" />
+          </div>
+        </div>
+
+        <div class="dash-form-grid-1">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashHeroStatus">Availability Status Pill</label>
+            <input type="text" id="dashHeroStatus" class="dash-input"
+              placeholder="AVAILABLE FOR GENAI & ML ROLES · B.TECH (AI & ML) 2027" />
+          </div>
+        </div>
+
+        <div class="dash-form-grid-1">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashHeroRoles">Typewriter Rotating Roles (Comma-separated)</label>
+            <input type="text" id="dashHeroRoles" class="dash-input"
+              placeholder="Generative AI Developer, LLM & RAG Pipeline Engineer, Prompt Engineering Specialist, Python & Machine Learning Developer" />
+            <span class="dash-help-text">Separate each role with a comma. These animate in sequence in the hero section.</span>
+          </div>
+        </div>
+
+        <div class="dash-form-grid-1">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashHeroBio">Hero Bio / Introduction</label>
+            <textarea id="dashHeroBio" class="dash-textarea" rows="4"></textarea>
+          </div>
+        </div>
+
+        <div class="dash-form-grid">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashHeroLocation">Quick Meta: Location</label>
+            <input type="text" id="dashHeroLocation" class="dash-input"
+              placeholder="Bhilai, Chhattisgarh, India · Remote / Hybrid" />
+          </div>
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashHeroStackLine">Quick Meta: Stack Summary</label>
+            <input type="text" id="dashHeroStackLine" class="dash-input"
+              placeholder="Python · LangChain · RAG · OpenAI API · Scikit-Learn · SQL" />
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-subtle);">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin-bottom: 12px;">
+            Terminal Architecture Card Specs</h4>
+          <div class="dash-form-grid">
+            <div class="dash-form-group">
+              <label class="dash-label" for="dashTermGenAI">GenAI Framework</label>
+              <input type="text" id="dashTermGenAI" class="dash-input"
+                placeholder="LangChain + OpenAI API + Hugging Face" />
+            </div>
+            <div class="dash-form-group">
+              <label class="dash-label" for="dashTermVector">Vector Store</label>
+              <input type="text" id="dashTermVector" class="dash-input"
+                placeholder="ChromaDB / FAISS (Semantic Embeddings)" />
+            </div>
+            <div class="dash-form-group">
+              <label class="dash-label" for="dashTermRAG">RAG Pipeline</label>
+              <input type="text" id="dashTermRAG" class="dash-input"
+                placeholder="Grounded & Hallucination-Resistant" />
+            </div>
+            <div class="dash-form-group">
+              <label class="dash-label" for="dashTermBackend">Backend Services</label>
+              <input type="text" id="dashTermBackend" class="dash-input"
+                placeholder="Python REST APIs + SQL / PostgreSQL + Firebase" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 2: STATS & COUNTERS -->
+      <div class="studio-pane" id="paneStats">
+        <div class="pane-heading">
+          <h2 class="pane-title">Quantifiable Stats & Counters</h2>
+          <p class="pane-sub">Edit the 4 animated highlight metrics displayed across the top strip on your public site.</p>
+        </div>
+
+        <div class="dash-items-list">
+          <!-- Stat 1 -->
+          <div class="dash-item-card">
+            <div class="dash-item-card-header">
+              <span class="dash-item-card-title">Stat Card #01</span>
+            </div>
+            <div class="dash-form-grid">
+              <div class="dash-form-group">
+                <label class="dash-label">Target Number</label>
+                <input type="number" id="dashStat1Num" class="dash-input" value="94" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Suffix (e.g. %, +)</label>
+                <input type="text" id="dashStat1Suffix" class="dash-input" value="%" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Label</label>
+                <input type="text" id="dashStat1Label" class="dash-input"
+                  value="Model Precision (Fraud Predictor)" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Sub-Label</label>
+                <input type="text" id="dashStat1Sub" class="dash-input" value="200k+ Transactions Analyzed" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="dash-item-card">
+            <div class="dash-item-card-header">
+              <span class="dash-item-card-title">Stat Card #02</span>
+            </div>
+            <div class="dash-form-grid">
+              <div class="dash-form-group">
+                <label class="dash-label">Target Number</label>
+                <input type="number" id="dashStat2Num" class="dash-input" value="20" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Suffix</label>
+                <input type="text" id="dashStat2Suffix" class="dash-input" value="%" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Label</label>
+                <input type="text" id="dashStat2Label" class="dash-input"
+                  value="Latency Reduction (AI Echo Lens)" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Sub-Label</label>
+                <input type="text" id="dashStat2Sub" class="dash-input" value="Optimized Multi-Model API Calls" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="dash-item-card">
+            <div class="dash-item-card-header">
+              <span class="dash-item-card-title">Stat Card #03</span>
+            </div>
+            <div class="dash-form-grid">
+              <div class="dash-form-group">
+                <label class="dash-label">Target Number</label>
+                <input type="number" id="dashStat3Num" class="dash-input" value="15" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Suffix</label>
+                <input type="text" id="dashStat3Suffix" class="dash-input" value="%" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Label</label>
+                <input type="text" id="dashStat3Label" class="dash-input" value="False-Positive Reduction" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Sub-Label</label>
+                <input type="text" id="dashStat3Sub" class="dash-input" value="Rigorous EDA & Data Cleaning" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="dash-item-card">
+            <div class="dash-item-card-header">
+              <span class="dash-item-card-title">Stat Card #04</span>
+            </div>
+            <div class="dash-form-grid">
+              <div class="dash-form-group">
+                <label class="dash-label">Target Number</label>
+                <input type="number" id="dashStat4Num" class="dash-input" value="4" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Suffix</label>
+                <input type="text" id="dashStat4Suffix" class="dash-input" value="+" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Label</label>
+                <input type="text" id="dashStat4Label" class="dash-input" value="Simulations & Certifications" />
+              </div>
+              <div class="dash-form-group">
+                <label class="dash-label">Sub-Label</label>
+                <input type="text" id="dashStat4Sub" class="dash-input" value="Tata, Deloitte, Infosys & GenAI" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 3: ABOUT & FOCUS -->
+      <div class="studio-pane" id="paneAbout">
+        <div class="pane-heading">
+          <h2 class="pane-title">About Section & Core Principles</h2>
+          <p class="pane-sub">Manage your executive summary narrative, engineering principles, and focus specialization cards.</p>
+        </div>
+
+        <div class="dash-form-grid-1">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashAboutP1">About Paragraph 1</label>
+            <textarea id="dashAboutP1" class="dash-textarea" rows="3"></textarea>
+          </div>
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashAboutP2">About Paragraph 2</label>
+            <textarea id="dashAboutP2" class="dash-textarea" rows="3"></textarea>
+          </div>
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashAboutP3">About Paragraph 3</label>
+            <textarea id="dashAboutP3" class="dash-textarea" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div style="margin: 24px 0; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin-bottom: 12px;">
+            Core Principles</h4>
+          <div class="dash-form-grid">
+            <div class="dash-form-group">
+              <label class="dash-label" for="dashPrinciple1Title">Principle 1 Title</label>
+              <input type="text" id="dashPrinciple1Title" class="dash-input" value="Context-Aware RAG" />
+              <label class="dash-label" for="dashPrinciple1Desc" style="margin-top: 8px;">Principle 1 Description</label>
+              <textarea id="dashPrinciple1Desc" class="dash-textarea" rows="2"></textarea>
+            </div>
+            <div class="dash-form-group">
+              <label class="dash-label" for="dashPrinciple2Title">Principle 2 Title</label>
+              <input type="text" id="dashPrinciple2Title" class="dash-input" value="Data-Driven Engineering" />
+              <label class="dash-label" for="dashPrinciple2Desc" style="margin-top: 8px;">Principle 2 Description</label>
+              <textarea id="dashPrinciple2Desc" class="dash-textarea" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin: 24px 0; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin-bottom: 12px;">
+            Focus Cards</h4>
+          <div class="dash-items-list">
+            <div class="dash-item-card">
+              <div class="dash-form-group">
+                <label class="dash-label" for="dashFocus1Title">Focus Card 1 Title</label>
+                <input type="text" id="dashFocus1Title" class="dash-input" value="Generative AI & LLM Pipelines" />
+                <label class="dash-label" for="dashFocus1Desc" style="margin-top: 6px;">Description</label>
+                <input type="text" id="dashFocus1Desc" class="dash-input" />
+              </div>
+            </div>
+            <div class="dash-item-card">
+              <div class="dash-form-group">
+                <label class="dash-label" for="dashFocus2Title">Focus Card 2 Title</label>
+                <input type="text" id="dashFocus2Title" class="dash-input" value="Machine Learning & Analytics" />
+                <label class="dash-label" for="dashFocus2Desc" style="margin-top: 6px;">Description</label>
+                <input type="text" id="dashFocus2Desc" class="dash-input" />
+              </div>
+            </div>
+            <div class="dash-item-card">
+              <div class="dash-form-group">
+                <label class="dash-label" for="dashFocus3Title">Focus Card 3 Title</label>
+                <input type="text" id="dashFocus3Title" class="dash-input" value="APIs, Backend & Databases" />
+                <label class="dash-label" for="dashFocus3Desc" style="margin-top: 6px;">Description</label>
+                <input type="text" id="dashFocus3Desc" class="dash-input" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 4: SKILLS MATRIX -->
+      <div class="studio-pane" id="paneSkills">
+        <div class="pane-heading" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h2 class="pane-title">Technical Skills Matrix</h2>
+            <p class="pane-sub">Add, edit, or adjust proficiency percentages and tags for each competency card.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="addNewSkillBtn">+ Add New Skill</button>
+        </div>
+
+        <div id="dashSkillsContainer" class="dash-items-list">
+          <!-- Rendered dynamically by studio.js -->
+        </div>
+      </div>
+
+      <!-- PANE 5: PROJECTS & CASE STUDIES -->
+      <div class="studio-pane" id="paneProjects">
+        <div class="pane-heading" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h2 class="pane-title">Featured Projects & Case Studies</h2>
+            <p class="pane-sub">Manage featured repository cards, metrics, tech stack tags, and deep-dive case study architecture modals.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="addNewProjectBtn">+ Add New Project</button>
+        </div>
+
+        <div id="dashProjectsContainer" class="dash-items-list">
+          <!-- Rendered dynamically by studio.js -->
+        </div>
+      </div>
+
+      <!-- PANE 6: EXPERIENCE & EDUCATION -->
+      <div class="studio-pane" id="paneExp">
+        <div class="pane-heading" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h2 class="pane-title">Experience, Education & Certifications</h2>
+            <p class="pane-sub">Manage timeline history, university credentials, and industry simulations.</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="addExpItemBtn">+ Add Experience</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="addCertItemBtn">+ Add Certification</button>
+          </div>
+        </div>
+
+        <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin: 16px 0 10px;">
+          Experience Timeline Items</h4>
+        <div id="dashExpListContainer" class="dash-items-list">
+          <!-- Rendered dynamically by studio.js -->
+        </div>
+
+        <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin: 28px 0 10px;">
+          Formal Education</h4>
+        <div class="dash-item-card">
+          <div class="dash-form-grid">
+            <div class="dash-form-group">
+              <label class="dash-label" for="dashEduDegree">Degree</label>
+              <input type="text" id="dashEduDegree" class="dash-input"
+                value="Bachelor of Technology (B.Tech) — Computer Science & Engineering (AI & ML)" />
+            </div>
+            <div class="dash-form-group">
+              <label class="dash-label" for="dashEduYear">Graduation Year / Period</label>
+              <input type="text" id="dashEduYear" class="dash-input" value="Expected Graduation: 2027" />
+            </div>
+          </div>
+          <div class="dash-form-grid-1">
+            <div class="dash-form-group">
+              <label class="dash-label" for="dashEduSchool">Institution & Location</label>
+              <input type="text" id="dashEduSchool" class="dash-input"
+                value="Shri Shankaracharya Technical Campus, Bhilai, Chhattisgarh" />
+            </div>
+            <div class="dash-form-group">
+              <label class="dash-label" for="dashEduDesc">Coursework & Curriculum</label>
+              <textarea id="dashEduDesc" class="dash-textarea" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin: 28px 0 10px;">
+          Certifications & Job Simulations</h4>
+        <div id="dashCertsListContainer" class="dash-items-list">
+          <!-- Rendered dynamically by studio.js -->
+        </div>
+      </div>
+
+      <!-- PANE 7: SOCIAL & CONTACT -->
+      <div class="studio-pane" id="paneContact">
+        <div class="pane-heading">
+          <h2 class="pane-title">Contact Channels & Verified Social Links</h2>
+          <p class="pane-sub">Manage your email, phone, LinkedIn profile, GitHub, and contact introductory text.</p>
+        </div>
+
+        <div class="dash-form-grid">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashContactEmail">Direct Email</label>
+            <input type="email" id="dashContactEmail" class="dash-input" value="prakashkumarsingh871@gmail.com" />
+          </div>
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashContactPhone">Phone Number</label>
+            <input type="text" id="dashContactPhone" class="dash-input" value="+91 8109988817" />
+          </div>
+        </div>
+
+        <div class="dash-form-grid-1">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashContactLinkedIn">LinkedIn Profile URL</label>
+            <input type="url" id="dashContactLinkedIn" class="dash-input"
+              value="https://www.linkedin.com/in/prakash-kumar-singh-b8bb27427?utm_source=share_via&utm_content=profile&utm_medium=member_android" />
+            <span class="dash-help-text">Direct URL to your verified LinkedIn public profile.</span>
+          </div>
+        </div>
+
+        <div class="dash-form-grid-1">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashContactGitHub">GitHub URL / Username</label>
+            <input type="text" id="dashContactGitHub" class="dash-input"
+              value="https://github.com/prakashkumarsingh871-pks" />
+          </div>
+        </div>
+
+        <div class="dash-form-grid-1">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashContactLocation">Location String</label>
+            <input type="text" id="dashContactLocation" class="dash-input" value="Bhilai, Chhattisgarh, India" />
+          </div>
+        </div>
+
+        <div class="dash-form-grid-1">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashContactIntro">Contact Intro Paragraph</label>
+            <textarea id="dashContactIntro" class="dash-textarea" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 8: VISIBILITY & BACKUP -->
+      <div class="studio-pane" id="paneSettings">
+        <div class="pane-heading">
+          <h2 class="pane-title">Visibility Controls, Security & Backup</h2>
+          <p class="pane-sub">Configure PIN security, export JSON backups, or restore defaults.</p>
+        </div>
+
+        <!-- PIN Protection Toggle -->
+        <div class="dash-toggle-wrap">
+          <div class="dash-toggle-info">
+            <h4>Require 4-Digit Security PIN to Access Studio</h4>
+            <p>Protects your management dashboard with a security code so unauthorized visitors cannot edit content.</p>
+          </div>
+          <label class="switch-label">
+            <input type="checkbox" id="dashRequirePinToggle" checked />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="dash-form-grid" style="margin-top: 14px;">
+          <div class="dash-form-group">
+            <label class="dash-label" for="dashCustomPin">4-Digit Security PIN</label>
+            <input type="password" id="dashCustomPin" maxlength="4" class="dash-input" value="2026"
+              placeholder="••••" />
+            <span class="dash-help-text">Set any 4-digit security PIN to secure CMS Studio access.</span>
+          </div>
+        </div>
+
+        <!-- Backup & Export -->
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-subtle);">
+          <h4 style="font-family: var(--font-mono); font-size: 0.9rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px;">
+            Configuration Backup & Migration</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">
+            Export your full portfolio dataset as a <code>portfolio-data.json</code> file to backup your
+            customizations, or import a saved JSON file to restore your settings.
+          </p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+            <button type="button" class="btn btn-primary btn-sm" id="exportDataBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export Portfolio Data (JSON)
+            </button>
+            <label class="btn btn-secondary btn-sm" style="cursor: pointer;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              Import Portfolio Data
+              <input type="file" id="importFileInput" accept=".json" style="display: none;" />
+            </label>
+          </div>
+
+          <!-- Factory Reset -->
+          <div style="margin-top: 24px; padding: 16px; border: 1px dashed var(--border-medium); border-radius: var(--radius-sm); background: var(--bg-secondary);">
+            <h5 style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">
+              Reset Portfolio to Default State</h5>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">This will clear all
+              localStorage modifications and restore original portfolio details.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetDefaultsBtn"
+              style="color: var(--text-primary); border-color: var(--border-strong);">
+              ⚠️ Reset to Defaults
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       BOTTOM ACTION BAR
+       ========================================================================= -->
+  <footer class="studio-bottom-bar">
+    <span class="dash-badge-hint">Shortcut: Press <strong>Ctrl + S</strong> to Save & Apply Changes</span>
+    <div style="display: flex; gap: 10px;">
+      <a href="index.html" class="btn btn-secondary btn-sm">Exit to Website</a>
+      <button type="button" class="btn btn-primary btn-sm save-all-trigger-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
+        Save & Apply Changes
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Studio JavaScript -->
+  <script src="studio.js"></script>
+</body>
+
+</html>
