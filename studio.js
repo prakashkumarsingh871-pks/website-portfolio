@@ -113,6 +113,31 @@ const defaultPortfolioData = {
   ],
   projects: [
     {
+      id: "smarttraffic",
+      title: "Smart Traffic Intelligence & Congestion Predictor",
+      category: "ml analytics",
+      categoryBadge: "MACHINE LEARNING // SMART ROUTING",
+      previewMetricVal: "R² 0.97 (+15m)",
+      previewMetricLabel: "XGBoost · OSMnx · NetworkX · All-India Live Routing",
+      summary: "Built an end-to-end ML traffic forecasting and least-congested route planner across India. Predicts road speeds 15, 30, and 60 minutes ahead with XGBoost (cutting MAE by 60.6% vs. Historical Average baseline), integrates live TomTom Traffic Flow and Open-Meteo weather, computes A*/Dijkstra fastest + alternative routes via OSMnx & NetworkX, and visualizes Green/Yellow/Red congestion on an interactive Leaflet map.",
+      techStack: ["Python", "XGBoost", "OSMnx", "NetworkX", "FastAPI", "Leaflet", "TomTom API", "Open-Meteo", "SQLite"],
+      statusBadge: "Live All-India UI",
+      subtitle: "XGBoost Multi-Horizon Forecasting · OSMnx & NetworkX A*/Dijkstra · FastAPI · TomTom & Open-Meteo · Leaflet",
+      metrics: [
+        { label: "+15m Forecast R²", val: "0.970 (1.41 MAE)" },
+        { label: "Error vs Baseline", val: "-60.6% MAE" },
+        { label: "Coverage", val: "All-India + 2,367 Edges" }
+      ],
+      overview: "Smart Traffic Intelligence & Congestion Predictor is a Google Maps-style machine learning traffic forecasting and smart routing platform. It predicts future road speeds 15, 30, and 60 minutes ahead using temporal, cyclic, weather, holiday, lag, and spatial neighbor features, converts predicted speeds into per-edge travel times (length / predicted_speed), and recommends the fastest route plus 1-2 distinct alternatives across India with color-coded Low (Green), Medium (Yellow), and High (Red) congestion visualization.",
+      architecture: [
+        "Multi-Horizon XGBoost Pipeline: Engineered 23 spatio-temporal features (hour/weekday cyclic encodings, Indian holidays, Open-Meteo rain severity, 15/30/60m speed lags, and adjacent road neighbor speeds) evaluated on a strict temporal holdout split, reducing +15m MAE from 3.59 to 1.41 km/h vs. Historical Average baseline.",
+        "Hybrid All-India & OSMnx Routing Engine: Combines a cached OpenStreetMap OSMnx graph (1,245 intersections, 2,367 road segments) routed via NetworkX A*/Dijkstra with live All-India TomTom/OSRM geocoding and multi-route ML speed re-ranking.",
+        "Live Telemetry & SQLite Persistence: Polls real-time TomTom Traffic Flow Segment speeds and Open-Meteo weather conditions, blending live speeds into ML inference and storing observations, metrics, and route history in SQLite.",
+        "Interactive Leaflet Web App: Built a responsive FastAPI + Leaflet map with manual All-India From/To autocomplete search, map-click reverse geocoding, scenario simulation (rush hour, monsoon rain), animated route flow overlays, and automated end-to-end test suite."
+      ],
+      liveDemoMsg: "Repository: github.com/prakashkumarsingh871-pks/smart-traffic-predictor — Run uvicorn backend.main:app to launch the interactive All-India traffic map."
+    },
+    {
       id: "researchai",
       title: "Research.Ai — Multi-Agent Research System",
       category: "genai",
@@ -509,12 +534,14 @@ function normalizePortfolioData(data) {
     data.certifications = JSON.parse(JSON.stringify(defaultPortfolioData.certifications));
   }
 
-  // Ensure newly added default projects (e.g., researchai) are present even if localStorage has cached data
+  // Ensure newly added default projects are present even if localStorage has cached data
   if (Array.isArray(data.projects)) {
-    const newProj = defaultPortfolioData.projects.find(p => p.id === 'researchai');
-    if (newProj && !data.projects.some(p => p.id === 'researchai')) {
-      data.projects.unshift(JSON.parse(JSON.stringify(newProj)));
-    }
+    ['researchai', 'smarttraffic'].forEach(pid => {
+      const newProj = defaultPortfolioData.projects.find(p => p.id === pid);
+      if (newProj && !data.projects.some(p => p.id === pid)) {
+        data.projects.unshift(JSON.parse(JSON.stringify(newProj)));
+      }
+    });
   } else {
     data.projects = JSON.parse(JSON.stringify(defaultPortfolioData.projects));
   }

@@ -899,6 +899,52 @@ User: What are the primary risk indicators for cardiovascular complications?</te
         <!-- Projects Masonry Grid -->
         <div class="projects-masonry">
 
+          <!-- PROJECT 00: Smart Traffic Intelligence & Congestion Predictor -->
+          <div class="project-card-monochrome reveal" data-category="ml analytics">
+            <div class="project-header-preview">
+              <div class="project-pattern-bg"></div>
+              <div class="project-card-top-row">
+                <span class="project-category-badge">MACHINE LEARNING // SMART ROUTING</span>
+                <div class="project-icon-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="6" cy="19" r="3"></circle>
+                    <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path>
+                    <circle cx="18" cy="5" r="3"></circle>
+                  </svg>
+                </div>
+              </div>
+              <div class="project-metrics-preview">
+                <span class="preview-metric-value">R² 0.97 (+15m)</span>
+                <span class="preview-metric-label">XGBoost · OSMnx · NetworkX · All-India Live Routing</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Smart Traffic Intelligence &amp; Congestion Predictor</h3>
+              <p class="project-summary">
+                Built an end-to-end ML traffic forecasting and least-congested route planner across India. Predicts road
+                speeds 15, 30, and 60 minutes ahead with XGBoost (cutting MAE by 60.6% vs. Historical Average baseline),
+                integrates live TomTom Traffic Flow and Open-Meteo weather, computes A*/Dijkstra fastest + alternative
+                routes via OSMnx &amp; NetworkX, and visualizes Green/Yellow/Red congestion on an interactive Leaflet map.
+              </p>
+              <div class="project-tech-stack">
+                <span class="badge">Python</span>
+                <span class="badge">XGBoost</span>
+                <span class="badge">OSMnx</span>
+                <span class="badge">NetworkX</span>
+                <span class="badge">FastAPI</span>
+                <span class="badge">Leaflet</span>
+                <span class="badge">TomTom API</span>
+                <span class="badge">SQLite</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-link-action" data-project-id="smarttraffic">
+                  Deep Case Study →
+                </button>
+                <span class="badge badge-outline">Live All-India UI</span>
+              </div>
+            </div>
+          </div>
+
           <!-- PROJECT 0: Research.Ai — Multi-Agent Research System -->
           <div class="project-card-monochrome reveal" data-category="genai">
             <div class="project-header-preview">
@@ -1913,6 +1959,22 @@ User: What are the primary risk indicators for cardiovascular complications?</te
             style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-medium); padding-bottom: 4px; margin-bottom: 8px;">
             Projects
           </h4>
+
+          <div style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <strong>Smart Traffic Intelligence &amp; Congestion Predictor</strong>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">Python,
+                XGBoost, OSMnx, NetworkX, FastAPI, Leaflet, TomTom API, SQLite</span>
+            </div>
+            <ul style="padding-left: 18px; margin-top: 4px; color: var(--text-secondary);">
+              <li>Built a multi-horizon (+15/+30/+60 min) traffic speed forecasting pipeline with XGBoost evaluated on a
+                strict temporal holdout split, achieving 1.41 km/h MAE (R² 0.97) and cutting prediction error by 60.6%
+                over the Historical Average baseline.</li>
+              <li>Engineered hybrid All-India routing combining OSMnx + NetworkX (A*/Dijkstra weighted by predicted
+                travel time) with live TomTom Traffic Flow, Open-Meteo weather, SQLite telemetry, and an interactive
+                Leaflet map displaying fastest + alternative color-coded routes.</li>
+            </ul>
+          </div>
 
           <div style="margin-bottom: 14px;">
             <div style="display: flex; justify-content: space-between; align-items: baseline;">
